@@ -1,11 +1,12 @@
 package kr.armory.client.key;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import kr.armory.Armory;
 import kr.armory.item.GunItem;
 import kr.armory.item.GunState;
 import kr.armory.net.ArmoryNet;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -19,7 +20,8 @@ import org.lwjgl.glfw.GLFW;
  */
 public final class ArmoryKeys {
 
-    private static final String CATEGORY = "category.armory";
+    private static final KeyMapping.Category CATEGORY =
+            KeyMapping.Category.register(Armory.id("armory"));
 
     public static KeyMapping reload;
     public static KeyMapping selector;
@@ -28,9 +30,9 @@ public final class ArmoryKeys {
     public static boolean aiming = false;
 
     public static void register() {
-        reload = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        reload = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.armory.reload", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY));
-        selector = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        selector = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.armory.selector", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(ArmoryKeys::tick);
