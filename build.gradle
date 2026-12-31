@@ -26,10 +26,10 @@ repositories {
 }
 
 dependencies {
+    // 26.1 부터는 mappings 블록이 없다 (게임이 Mojang 이름 그대로 배포됨)
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    // 26.1부터는 난독화가 없어 mappings(...) 줄을 넣지 않습니다!
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
 
 processResources {
