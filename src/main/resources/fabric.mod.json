@@ -3,7 +3,7 @@
   "id": "armory",
   "version": "${version}",
   "name": "Armory — K2C1 / AK-12",
-  "description": "K2C1·AK-12 총기 모드. 재장전 R, 조정간 B, 본인 스킨 손, 십자선 제거와 가늠좌 조준.",
+  "description": "K2C1·AK-12 총기 모드. 재장전 R, 조정간 B, 십자선 제거와 가늠좌 조준.",
   "authors": [
     "Armory"
   ],

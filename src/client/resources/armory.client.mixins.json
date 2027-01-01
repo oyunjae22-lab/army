@@ -3,7 +3,7 @@
   "package": "kr.armory.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "AimZoomMixin"
+    "AimZoomMixin", "InputMixin", "HandsMixin", "PoseMixin", "LayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

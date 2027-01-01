@@ -10,6 +10,19 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 public final class ArmoryNet {
 
     /** 재장전 (R). */
+    public record InspectC2S() implements CustomPacketPayload {
+        public static final Type<InspectC2S> TYPE = new Type<>(Armory.id("inspect"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, InspectC2S> CODEC =
+                StreamCodec.unit(new InspectC2S());
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+    public record Trail(double x,double y,double z,double u,double v,double w) implements CustomPacketPayload {
+        public static final Type<Trail> TYPE=new Type<>(Armory.id("trail"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,Trail> CODEC=StreamCodec.composite(
+            ByteBufCodecs.DOUBLE,Trail::x,ByteBufCodecs.DOUBLE,Trail::y,ByteBufCodecs.DOUBLE,Trail::z,
+            ByteBufCodecs.DOUBLE,Trail::u,ByteBufCodecs.DOUBLE,Trail::v,ByteBufCodecs.DOUBLE,Trail::w,Trail::new);
+        public Type<Trail> type(){return TYPE;}
+    }
     public record ReloadC2S() implements CustomPacketPayload {
         public static final Type<ReloadC2S> TYPE = new Type<>(Armory.id("reload"));
         public static final StreamCodec<RegistryFriendlyByteBuf, ReloadC2S> CODEC =
@@ -41,11 +54,22 @@ public final class ArmoryNet {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    public record Effect(int id, int kind, double x, double y, double z) implements CustomPacketPayload {
+        public static final Type<Effect> TYPE = new Type<>(Armory.id("effect"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,Effect> CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, Effect::id, ByteBufCodecs.VAR_INT, Effect::kind,
+            ByteBufCodecs.DOUBLE, Effect::x, ByteBufCodecs.DOUBLE, Effect::y,
+            ByteBufCodecs.DOUBLE, Effect::z, Effect::new);
+        @Override public Type<Effect> type(){return TYPE;}
+    }
     public static void registerPayloads() {
-        PayloadTypeRegistry.playC2S().register(ReloadC2S.TYPE, ReloadC2S.CODEC);
-        PayloadTypeRegistry.playC2S().register(SelectorC2S.TYPE, SelectorC2S.CODEC);
-        PayloadTypeRegistry.playC2S().register(AimC2S.TYPE, AimC2S.CODEC);
-        PayloadTypeRegistry.playC2S().register(FireC2S.TYPE, FireC2S.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(InspectC2S.TYPE,InspectC2S.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(Trail.TYPE,Trail.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(Effect.TYPE, Effect.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ReloadC2S.TYPE, ReloadC2S.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(SelectorC2S.TYPE, SelectorC2S.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(AimC2S.TYPE, AimC2S.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(FireC2S.TYPE, FireC2S.CODEC);
     }
 
     private ArmoryNet() {}

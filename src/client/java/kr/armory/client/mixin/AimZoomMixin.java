@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/** 조준 중에는 시야를 좁혀 확대한다. */
 @Mixin(AbstractClientPlayer.class)
 public abstract class AimZoomMixin {
 

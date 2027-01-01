@@ -1,6 +1,22 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "k2c1:item/k2c1"
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui",
+     "ground",
+     "fixed"
+    ],
+    "model": {
+     "type": "minecraft:model",
+     "model": "armory:item/k2c1_icon"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:empty"
   }
+ }
 }

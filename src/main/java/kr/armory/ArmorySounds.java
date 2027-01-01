@@ -13,7 +13,7 @@ public final class ArmorySounds {
 
     public static void register() {
         for (GunType type : GunType.values()) {
-            for (String kind : new String[] { "shot", "selector", "dry", "reload" }) {
+            for (String kind : new String[] { "shot", "selector", "dry", "reload", "pass" }) {
                 var id = Armory.id(type.key + "." + kind);
                 Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
             }

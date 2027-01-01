@@ -4,8 +4,8 @@ import net.minecraft.resources.Identifier;
 
 /** 총기별 제원. 플러그인 config.yml 의 damage / range / zoom 을 옮겼다. */
 public enum GunType {
-    K2C1("k2c1", "K2C1 소총", 30, 6.0F, 100.0D, 0.5F, 3, 85L),
-    AK12("ak12", "AK-12 자동보총", 30, 6.0F, 100.0D, 0.5F, 2, 80L);
+    K2C1("k2c1", "K2C1 소총", 30, 13.0F, 100.0D, 0.5F, 3, 750L),
+    AK12("ak12", "AK-12 자동보총", 30, 10.0F, 100.0D, 0.5F, 1, 750L);
 
     public final String key;
     public final String displayName;
@@ -14,13 +14,13 @@ public enum GunType {
     public final double range;
     /** 조준 시 시야 축소 비율 (0 ~ 0.8). */
     public final float zoom;
-    /** 점사 발수. K2C1 은 3점사, AK-12 는 2점사. */
+    /** 점사 발수. K2C1 은 3점사, AK-12 는 점사 없음. */
     public final int burst;
-    /** 연발 발사 간격(ms). */
-    public final long intervalMs;
+    /** 분당 발사 수. */
+    public final long rpm;
 
     GunType(String key, String displayName, int magSize, float damage,
-            double range, float zoom, int burst, long intervalMs) {
+            double range, float zoom, int burst, long rpm) {
         this.key = key;
         this.displayName = displayName;
         this.magSize = magSize;
@@ -28,12 +28,7 @@ public enum GunType {
         this.range = range;
         this.zoom = zoom;
         this.burst = burst;
-        this.intervalMs = intervalMs;
+        this.rpm = rpm;
     }
 
-    /** 플러그인 리소스팩이 쓰던 item_model 식별자 (예: k2c1:s1_f0_hip). */
-    public Identifier modelId(FireMode mode, int frame, boolean aiming) {
-        return Identifier.fromNamespaceAndPath(
-                key, "s" + mode.ordinal() + "_f" + frame + (aiming ? "_aim" : "_hip"));
-    }
 }

@@ -44,6 +44,17 @@ public final class Armory implements ModInitializer {
         K2C1 = registerGun("k2c1", GunType.K2C1);
         AK12 = registerGun("ak12", GunType.AK12);
 
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("guns"),
+            net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab.builder()
+                .title(net.minecraft.network.chat.Component.literal("Armory"))
+                .icon(() -> new net.minecraft.world.item.ItemStack(K2C1))
+                .displayItems((context,output) -> {
+                    for (Item item : new Item[]{K2C1, AK12}) {
+                        var stack = new net.minecraft.world.item.ItemStack(item);
+                        GunItem.setState(stack,new kr.armory.item.GunState(30,kr.armory.item.FireMode.SEMI,false));
+                        output.accept(stack);
+                    }
+                }).build());
         ArmoryNet.registerPayloads();
         GunServerLogic.register();
 

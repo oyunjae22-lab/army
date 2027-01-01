@@ -38,5 +38,15 @@
     "sounds": [
       "armory:ak12_reload"
     ]
+  },
+  "k2c1.pass": {
+    "sounds": [
+      "armory:pass"
+    ]
+  },
+  "ak12.pass": {
+    "sounds": [
+      "armory:pass"
+    ]
   }
 }
