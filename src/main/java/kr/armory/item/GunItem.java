@@ -1,6 +1,5 @@
 package kr.armory.item;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -9,7 +8,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
 
 public class GunItem extends Item {
 
@@ -42,12 +40,6 @@ public class GunItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         return InteractionResult.CONSUME;
-    }
-
-    /** 총으로는 블록을 캘 수 없다. */
-    @Override
-    public boolean canDestroyBlock(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
-        return false;
     }
 
     @Override
