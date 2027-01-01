@@ -1,0 +1,42 @@
+{
+  "k2c1.shot": {
+    "sounds": [
+      "armory:k2c1_shot"
+    ]
+  },
+  "k2c1.selector": {
+    "sounds": [
+      "armory:k2c1_selector"
+    ]
+  },
+  "k2c1.dry": {
+    "sounds": [
+      "armory:k2c1_dry"
+    ]
+  },
+  "k2c1.reload": {
+    "sounds": [
+      "armory:k2c1_reload"
+    ]
+  },
+  "ak12.shot": {
+    "sounds": [
+      "armory:ak12_shot"
+    ]
+  },
+  "ak12.selector": {
+    "sounds": [
+      "armory:ak12_selector"
+    ]
+  },
+  "ak12.dry": {
+    "sounds": [
+      "armory:ak12_dry"
+    ]
+  },
+  "ak12.reload": {
+    "sounds": [
+      "armory:ak12_reload"
+    ]
+  }
+}

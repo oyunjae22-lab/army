@@ -10,7 +10,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import kr.armory.ArmorySounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -63,7 +63,7 @@ public final class GunServerLogic {
         GunState st = GunItem.state(gun);
         FireMode next = st.mode().next();
         GunItem.setState(gun, st.withMode(next));
-        p.playNotifySound(SoundEvents.LEVER_CLICK.value(), SoundSource.PLAYERS, 0.7F, 1.4F);
+        play(p, ((GunItem) gun.getItem()).type, "selector", 1.0F);
         p.displayClientMessage(Component.literal("조정간: " + next.label), true);
     }
 
@@ -82,6 +82,7 @@ public final class GunServerLogic {
         if (reloadTicks.containsKey(p.getUUID())) return;
 
         reloadTicks.put(p.getUUID(), RELOAD_TICKS);
+        play(p, type, "reload", 1.0F);
         p.displayClientMessage(Component.literal("장전 중..."), true);
     }
 
@@ -101,7 +102,6 @@ public final class GunServerLogic {
                 GunItem.setState(gun, GunItem.state(gun).withAmmo(type.magSize));
                 p.displayClientMessage(
                         Component.literal("장전 완료  " + type.magSize + " / " + type.magSize), true);
-                p.playNotifySound(SoundEvents.IRON_DOOR_CLOSE, SoundSource.PLAYERS, 0.6F, 1.6F);
             }
             return true;
         });
@@ -126,7 +126,7 @@ public final class GunServerLogic {
         lastShot.put(p.getUUID(), now);
 
         if (st.ammo() <= 0) {                             // 빈 탄창
-            p.playNotifySound(SoundEvents.LEVER_CLICK.value(), SoundSource.PLAYERS, 0.6F, 2.0F);
+            play(p, type, "dry", 1.0F);
             p.displayClientMessage(Component.literal("탄창 비었음 — R 로 재장전"), true);
             return;
         }
@@ -159,8 +159,13 @@ public final class GunServerLogic {
         }
 
         level.sendParticles(ParticleTypes.SMOKE, impact.x, impact.y, impact.z, 2, 0, 0, 0, 0.01);
-        level.playSound(null, p.getX(), p.getY(), p.getZ(),
-                SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.5F, 1.9F);
+        play(p, type, "shot", 4.0F); // 볼륨 4 = 약 64블록까지 들림
+    }
+
+    /** 주변 사람도 듣도록 총을 든 위치에서 소리를 낸다. */
+    private static void play(ServerPlayer p, GunType type, String kind, float volume) {
+        p.level().playSound(null, p.getX(), p.getY(), p.getZ(),
+                ArmorySounds.get(type, kind), SoundSource.PLAYERS, volume, 1.0F);
     }
 
     private GunServerLogic() {}

@@ -1,12 +1,17 @@
 package kr.armory.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import kr.armory.client.key.ArmoryKeys;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +33,7 @@ public final class GunHandRenderer {
     private static float blend = 0.0F;
 
     public static void renderFirstPerson(float partialTick, PoseStack pose,
-                                         SubmitNodeCollector collector,
+                                         MultiBufferSource.BufferSource buffers,
                                          LocalPlayer player, ItemStack gun, int light) {
         Minecraft mc = Minecraft.getInstance();
 
@@ -40,21 +45,20 @@ public final class GunHandRenderer {
         float gz = lerp(GUN_HIP[2], GUN_AIM[2]);
 
         // 1) 본인 스킨의 양팔
-        renderArm(mc, pose, collector, player, light, true);
-        renderArm(mc, pose, collector, player, light, false);
+        renderArm(mc, pose, buffers, player, light, true);
+        renderArm(mc, pose, buffers, player, light, false);
 
         // 2) 총
         pose.pushPose();
         pose.translate(gx, gy, gz);
         pose.mulPose(new Quaternionf().rotateY((float) Math.toRadians(-8.0 * (1.0F - blend))));
         pose.mulPose(new Quaternionf().rotateX((float) Math.toRadians(4.0 * (1.0F - blend))));
-        mc.getEntityRenderDispatcher().getItemInHandRenderer().renderItem(player, gun,
-                ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, pose, collector, light);
+        mc.getItemRenderer().renderStatic(player, gun,
+                ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, false,
+                pose, buffers, player.level(), light, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();
 
-        // 제출한 것들을 실제로 그린다
-        mc.gameRenderer.getFeatureRenderDispatcher().renderAllFeatures();
-        mc.renderBuffers().bufferSource().endBatch();
+        buffers.endBatch();
     }
 
     private static float lerp(float hip, float aim) {
@@ -62,11 +66,12 @@ public final class GunHandRenderer {
     }
 
     /** 플레이어 본인 스킨 텍스처로 팔 하나를 그린다. */
-    private static void renderArm(Minecraft mc, PoseStack pose, SubmitNodeCollector collector,
+    private static void renderArm(Minecraft mc, PoseStack pose, MultiBufferSource buffers,
                                   AbstractClientPlayer player, int light, boolean right) {
-        AvatarRenderer<AbstractClientPlayer> renderer =
-                mc.getEntityRenderDispatcher().getPlayerRenderer(player);
-        Identifier skin = player.getSkin().body().texturePath();
+        if (!(mc.getEntityRenderDispatcher().getRenderer(player) instanceof PlayerRenderer renderer)) return;
+
+        Identifier skin = player.getSkin().texture();
+        PlayerModel model = renderer.getModel();
 
         pose.pushPose();
         float side = right ? 1.0F : -1.0F;
@@ -82,12 +87,25 @@ public final class GunHandRenderer {
         pose.translate(x, y, z);
         pose.mulPose(new Quaternionf().rotateX((float) Math.toRadians(-62.0)));
         pose.mulPose(new Quaternionf().rotateY((float) Math.toRadians(side * 12.0)));
+        pose.scale(1.0F, 1.0F, 1.0F);
 
+        VertexConsumer consumer = buffers.getBuffer(RenderType.entitySolid(skin));
+
+        model.setAllVisible(false);
         if (right) {
-            renderer.renderRightHand(pose, collector, light, skin, true);
+            model.rightArm.visible = true;
+            model.rightSleeve.visible = true;
+            model.rightArm.resetPose();
+            model.rightArm.render(pose, consumer, light, OverlayTexture.NO_OVERLAY);
+            model.rightSleeve.render(pose, consumer, light, OverlayTexture.NO_OVERLAY);
         } else {
-            renderer.renderLeftHand(pose, collector, light, skin, true);
+            model.leftArm.visible = true;
+            model.leftSleeve.visible = true;
+            model.leftArm.resetPose();
+            model.leftArm.render(pose, consumer, light, OverlayTexture.NO_OVERLAY);
+            model.leftSleeve.render(pose, consumer, light, OverlayTexture.NO_OVERLAY);
         }
+        model.setAllVisible(true);
 
         pose.popPose();
     }

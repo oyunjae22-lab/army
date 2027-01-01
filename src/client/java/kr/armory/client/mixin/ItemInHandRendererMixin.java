@@ -3,10 +3,9 @@ package kr.armory.client.mixin;
 import com.mojang.blaze3d.vertex.PoseStack;
 import kr.armory.client.key.ArmoryKeys;
 import kr.armory.client.render.GunHandRenderer;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,12 +21,12 @@ public abstract class ItemInHandRendererMixin {
 
     @Inject(method = "renderHandsWithItems", at = @At("HEAD"), cancellable = true)
     private void armory$renderGunHands(float partialTick, PoseStack poseStack,
-                                       SubmitNodeCollector collector,
+                                       MultiBufferSource.BufferSource buffers,
                                        LocalPlayer player, int light, CallbackInfo ci) {
-        ItemStack gun = ArmoryKeys.gunStack(Minecraft.getInstance());
+        ItemStack gun = ArmoryKeys.gunStack(net.minecraft.client.Minecraft.getInstance());
         if (gun.isEmpty()) return;
 
-        GunHandRenderer.renderFirstPerson(partialTick, poseStack, collector, player, gun, light);
+        GunHandRenderer.renderFirstPerson(partialTick, poseStack, buffers, player, gun, light);
         ci.cancel();
     }
 }

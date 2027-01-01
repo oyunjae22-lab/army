@@ -12,7 +12,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 
@@ -24,8 +24,8 @@ public final class Armory implements ModInitializer {
 
     public static final String MOD_ID = "armory";
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
     public static Item K2C1;
@@ -40,6 +40,7 @@ public final class Armory implements ModInitializer {
     @Override
     public void onInitialize() {
         ArmoryComponents.init();
+        ArmorySounds.register();
         K2C1 = registerGun("k2c1", GunType.K2C1);
         AK12 = registerGun("ak12", GunType.AK12);
 

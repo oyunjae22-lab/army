@@ -1,6 +1,6 @@
 package kr.armory.item;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /** 총기별 제원. 플러그인 config.yml 의 damage / range / zoom 을 옮겼다. */
 public enum GunType {
@@ -32,8 +32,8 @@ public enum GunType {
     }
 
     /** 플러그인 리소스팩이 쓰던 item_model 식별자 (예: k2c1:s1_f0_hip). */
-    public ResourceLocation modelId(FireMode mode, int frame, boolean aiming) {
-        return ResourceLocation.fromNamespaceAndPath(
+    public Identifier modelId(FireMode mode, int frame, boolean aiming) {
+        return Identifier.fromNamespaceAndPath(
                 key, "s" + mode.ordinal() + "_f" + frame + (aiming ? "_aim" : "_hip"));
     }
 }
