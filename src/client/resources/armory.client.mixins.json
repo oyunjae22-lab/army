@@ -3,9 +3,7 @@
   "package": "kr.armory.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "GuiMixin",
-    "GameRendererMixin",
-    "ItemInHandRendererMixin"
+    "AimZoomMixin"
   ],
   "injectors": {
     "defaultRequire": 1
